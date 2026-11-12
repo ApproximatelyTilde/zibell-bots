@@ -1,0 +1,33 @@
+[project]
+name = "zibell-bots"
+version = "0.0.1"
+requires-python = ">=3.14"
+dependencies = [
+    "d20",
+    "hikari",
+    "hikari-arc",
+    "hikari-miru",
+    "httpx2",
+    "pydantic-settings",
+]
+
+[dependency-groups]
+dev = [
+    "pytest-asyncio",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = [".tests"]
+python_files = ["Test*.py", "test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["Test*", "test_*"]
+asyncio_default_fixture_loop_scope = "function"
+asyncio_mode = "auto"
+filterwarnings = [
+    "error",
+    "ignore::DeprecationWarning:lark.*",
+]
